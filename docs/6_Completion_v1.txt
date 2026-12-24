@@ -1,0 +1,7 @@
+Repository: retrain-obligation-attestor - Version 1 - 2026-12-24
+
+COMPLETION
+
+Nothing is built yet.
+
+No code has been written, no test has been run, and no platform has been tested.

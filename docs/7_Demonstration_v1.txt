@@ -1,0 +1,23 @@
+Repository: retrain-obligation-attestor - Version 1 - 2026-12-24
+
+DEMONSTRATION
+
+This is the plan for showing the tool, and none of it has been run yet.
+
+THE STORY
+
+Customer records are erased in March, a new model is trained in April, and an old model still serves in a forgotten service.
+
+THE STEPS
+
+• Record the obligation with the record command.
+
+• Run check, and see that the old model is reported as not retired and deployed, and that no replacement is recorded.
+
+• Record the new model as the replacement.
+
+• Take the old model out of service, export the registry again, and record the retirement.
+
+• Run check again and see it pass, with the sentence that a pass is not proof of erasure.
+
+• Change one character in the ledger and see verify_chain fail.

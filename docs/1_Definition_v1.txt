@@ -1,0 +1,123 @@
+Repository: retrain-obligation-attestor - Version 1 - 2026-12-24
+
+DEFINITION
+
+This document is the Vision Document of retrain_obligation_attestor, written in the Definition phase of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method.
+
+THE ESSENCE IN ONE SENTENCE
+
+retrain_obligation_attestor checks, from files, that every model trained on data that had to be removed has a recorded retirement and is no longer deployed, and that a recorded replacement model was trained without that data.
+
+TERMS USED IN THIS DOCUMENT
+
+• A snapshot is a frozen copy of a training data set.
+
+• A hash is a fixed-length code computed from content, so that different content gets a different code.
+
+• A model registry is a catalog of trained models.
+
+• A deployed model is one that can still answer requests.
+
+• Retiring a model means taking it out of service.
+
+• A ledger is a file to which entries are only added.
+
+• A hash chain is a ledger in which each entry stores the hash of the entry before it, so that an edit can be noticed.
+
+• An obligation is a requirement, decided by the user's organization, to stop using certain training data.
+
+WHAT IT IS
+
+• A small, deterministic command-line program written in the Rust programming language.
+
+• A checker that reads an obligation file, a model registry export, and a ledger, and prints a verdict with every reason.
+
+• A recorder that appends obligations, replacements, and retirements to the ledger.
+
+WHAT IT IS NOT
+
+• It does not delete data, retrain models, or take a model out of service.
+
+• It does not prove that any model forgot anything, a property called unlearning.
+
+• It does not decide what any law requires, and it states no legal deadline.
+
+• It does not call any model registry, so it sees only what the export file says.
+
+GUIDING PRINCIPLES
+
+• principle_fail_closed - missing information is never counted as good news.
+
+• principle_explain_every_verdict - every failure names its reason and its model.
+
+• principle_same_input_same_answer - the same files give byte-identical reports.
+
+• principle_no_false_comfort - every report says what a pass does not prove.
+
+• principle_stand_alone - the tool shares no code with any other tool.
+
+WHO IT IS FOR
+
+Compliance officers and machine learning operations teams, who must show which models were affected and what happened to them.
+
+THE PROBLEM
+
+Customer records are removed, a new model is trained on the cleaned data, and an older model trained on the old snapshot still answers requests in a forgotten service.
+
+Nobody can easily show which model was trained on which snapshot, or that the old model stopped serving.
+
+PRIOR-ART RECORD
+
+The search was repeated on 2026-12-24 before this document was written.
+
+The first web search was: track which models were trained on deleted data and confirm old models retired, open source tool.
+
+The second web search was: right to erasure retrain model retirement verification model registry GitHub.
+
+The third web search was: data deletion propagation to ML models lineage "model retirement" attestation append-only ledger open source.
+
+The fourth web search was: machine unlearning compliance audit trail tool dataset version to deployed model check decommission.
+
+Two further web searches covered lakeFS erasure lineage, and DataHub or OpenMetadata downstream models for deletion requests.
+
+Seven repository searches on GitHub with the gh command returned empty lists, which is weak evidence because that search matches only repository names and descriptions.
+
+• The MLflow model registry page (https://mlflow.org/docs/latest/ml/model-registry/) was opened, and it describes versions, tags, aliases, and lineage to the producing run, and no check that models trained on a data set are retired.
+
+• The lakeFS article on compliant pipelines (https://lakefs.io/blog/building-compliant-ml-pipelines/) was opened, and it ties models to data commits and describes no retirement check.
+
+• The DataHub model page (https://docs.datahub.com/docs/metadata-integration/java/docs/sdk-v2/mlmodel-entity) was opened, and it shows training job lineage and deployment links, and no retirement check.
+
+• The OriginBlame paper (https://arxiv.org/html/2607.13037) was opened, and it traces records to their sources to build a forget set, and does not check model registries.
+
+• The ERASURE framework (https://github.com/aiim-research/ERASURE) was opened, and it benchmarks unlearning methods, which is a different job.
+
+• depdesk (https://pypi.org/project/depdesk/) was examined through its package record, licence MIT, version 0.3.0, and it finds retired vendor model names in source code, which is a different job.
+
+• One lakeFS address returned a not found error.
+
+The dates of the last releases of these projects were not checked, so that point is UNVERIFIED.
+
+VERDICT
+
+The verdict is PARTIAL.
+
+The gap in one sentence: lineage tools can say which data a model was trained on, but no free tool found holds the obligation and checks that every affected model is recorded as retired, is not deployed, and has a clean replacement.
+
+A search cannot prove absence, and confidence is medium.
+
+HOW THIS TOOL STANDS ALONE
+
+The hash-chained record resembles the one in feature-lineage-skew-ledger, and the overlap is real.
+
+The new part is the obligation and retirement logic, and no code is shared.
+
+SUCCESS MEASURES
+
+• success_measure_forgotten_model_found - a deployed model trained on affected data is always reported.
+
+• success_measure_edit_detected - any changed byte in the ledger makes the chain check fail.
+
+THE VISION
+
+A compliance officer runs one command and gets a plain list of the models that still need action.

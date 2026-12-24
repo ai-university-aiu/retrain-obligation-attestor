@@ -1,0 +1,55 @@
+Repository: retrain-obligation-attestor - Version 1 - 2026-12-24
+
+ARCHITECTURE
+
+A crate is a Rust package of code, and a trait is a Rust description of what a type must be able to do.
+
+THE SHAPE
+
+One crate holds a library and a command-line program.
+
+THE MODULES
+
+• strict_json reads JSON and refuses repeated keys.
+
+• input_files holds the typed forms of the obligation, registry, and event files and their rules.
+
+• ledger builds and verifies the hash chain.
+
+• check applies the gates and builds the report.
+
+• storage is the trait that is the only door to files, with the local adapter.
+
+• cloud_storage holds the Google, Amazon, and Microsoft Azure adapters, built only with the Cargo feature cloud_storage.
+
+• command_line parses arguments and maps outcomes to exit codes.
+
+SAFE WRITING
+
+The local adapter takes a lock file beside the ledger, writes a temporary file, and renames it over the ledger.
+
+A lock file left behind by a stopped program must be removed by a person, and the message says so.
+
+The cloud adapters use a conditional write, which succeeds only if the stored object is unchanged.
+
+THE CHAIN
+
+The canonical form of an entry is compact JSON with keys in sorted order.
+
+The entry hash is the SHA-256 hash of the canonical form of the entry without its entry_hash field.
+
+THE LIMITS OF THE CHAIN
+
+A hash chain shows edits, but not the removal of the newest entries, and not a full rewrite by a person who can write the file.
+
+Keeping the head hash somewhere else and passing it as expected_head catches both.
+
+THE DEPENDENCIES
+
+The crate uses clap for arguments, serde and serde_json for JSON, sha2 for hashing, and object_store with tokio for the optional cloud adapters.
+
+All are open source.
+
+THE PUBLISHED SCHEMAS
+
+The schemas folder holds a JSON schema for each file the tool reads or writes.

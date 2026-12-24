@@ -1,0 +1,105 @@
+Repository: retrain-obligation-attestor - Version 1 - 2026-12-24
+
+PSEUDOCODE
+
+This document gives the algorithms in English Readable Code (ERC), a notation that writes logic as structured English sentences.
+
+It is a stand-alone specification, so it carries no Purpose clauses.
+
+THE CHAIN CHECK
+
+Define a function called ledger_verify with parameter ledger_bytes that performs the following operations:
+
+If ledger_bytes is not empty and does not end with a line break, then return a broken result to the calling function.
+
+Set previous_hash to sha256 followed by sixty-four zeros.
+
+Set expected_sequence to 1.
+
+For each line in ledger_bytes, perform the following operations:
+
+If line is not a strict JSON entry, then return a broken result naming the line number.
+
+If line is not byte for byte the canonical form of the entry, then return a broken result.
+
+If the sequence of the entry is not equal to expected_sequence, then return a broken result.
+
+If the previous_hash of the entry is not equal to previous_hash, then return a broken result.
+
+If the entry_hash of the entry is not equal to the hash of its sequence, previous_hash, and event, then return a broken result.
+
+Set previous_hash to the entry_hash of the entry.
+
+Add 1 to expected_sequence.
+
+End the loop.
+
+Return the entries and previous_hash as head_hash to the calling function.
+
+End the function definition.
+
+RECORDING AN EVENT
+
+Define a function called ledger_record with parameters ledger_location and event_location that performs the following operations:
+
+Read and validate the event file.
+
+Lock the ledger location.
+
+Read the ledger, or take it as empty when it does not exist.
+
+Call ledger_verify, and if the result is broken, then return exit code 1.
+
+If the event breaks a rule of record, then return exit code 1.
+
+Append the new entry and write the ledger only if it has not changed since it was read.
+
+Return exit code 0.
+
+End the function definition.
+
+CHECKING AN OBLIGATION
+
+Define a function called check_evaluate with parameters obligation, registry, ledger, and expected_head that performs the following operations:
+
+If ledger is broken, then add the finding ledger_chain_broken and treat the ledger as holding no entries.
+
+If expected_head is given and differs from head_hash, then add the finding expected_head_mismatch.
+
+If the ledger has no obligation_recorded entry for the identifier, then add the finding obligation_not_recorded.
+
+Else if its hashes or date differ from the obligation file, then add the finding obligation_differs_from_ledger.
+
+For each model in registry, perform the following operations:
+
+If the model has no snapshot hashes, then add the finding unknown_lineage.
+
+Else if the model shares a hash with the obligation, then perform the following operations:
+
+Add the model to affected_models.
+
+If no retirement entry names the model for this obligation, then add the finding affected_model_not_retired.
+
+If the model is deployed, then add the finding affected_model_deployed.
+
+End the block.
+
+End the loop.
+
+For each replacement entry for this obligation, perform the following operations:
+
+If the named model is in registry with known lineage and no affected hash, then add it to replacement_models.
+
+Otherwise, add the warning replacement_not_clean.
+
+End the loop.
+
+If replacement_models is empty, then add the finding no_clean_replacement.
+
+Add the warnings about unseen hashes, no affected model, and an early export.
+
+Sort findings, warnings, and model lists.
+
+Return the report with verdict passed when findings is empty, and failed otherwise.
+
+End the function definition.
