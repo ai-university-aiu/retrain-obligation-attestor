@@ -1,0 +1,67 @@
+Retrain Obligation Attestor: Checking That Models Trained On Removed Data Are Retired
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison/)
+
+ABSTRACT
+
+An organization that must stop using certain training data may retrain a model and still leave an older model answering requests.
+
+retrain_obligation_attestor is a small open source command-line program that checks, from files, that every model trained on the affected data is recorded as retired and not deployed, and that a recorded replacement was trained without it.
+
+It does not prove that data was erased or that any model forgot it.
+
+THE PROBLEM
+
+A snapshot is a frozen copy of training data, and a model registry is a catalog of trained models.
+
+Suppose records are removed in March and a new model is trained in April, while a model trained on the old snapshot still serves in a forgotten service.
+
+RELATED WORK
+
+Model registries and lineage tools, such as MLflow, lakeFS, and DataHub, can record which data a model was trained on.
+
+Unlearning research asks how to remove the influence of data from a model, and how to check that it was removed.
+
+In a limited web search on 2026-12-24, we found no free tool that holds the obligation and checks retirement, and a search cannot prove absence.
+
+HOW THE TOOL WORKS
+
+The inputs are an obligation file listing affected snapshot hashes, a registry export, and a ledger.
+
+A hash is a fixed-length code computed from content.
+
+The ledger is a file to which entries are only added, and each entry stores the hash of the one before, using SHA-256 (Secure Hash Algorithm with a 256-bit result).
+
+The check passes only when the chain is intact, the ledger records the same obligation, every affected model has a retirement entry and is not deployed, every model has known lineage, and a recorded replacement is clean.
+
+Missing information is never counted as good news.
+
+WHAT WAS BUILT AND MEASURED
+
+The program is written in the Rust programming language.
+
+On one Linux machine, the default test run had 17 tests, and the run with all features and local storage emulators had 19, all passing.
+
+Five conformance cases fix the exact bytes of reports.
+
+In a demonstration with two models, the first check reported three findings, and after the replacement and retirement were recorded and the registry export showed the old model out of service, the second check passed.
+
+These are small tests, not a study of real registries.
+
+Cloud storage was tested only against emulators, and writing to Google storage was not tested.
+
+WHAT THE TOOL DOES NOT DO
+
+It does not delete data, retrain models, take models out of service, or prove unlearning.
+
+It states no legal requirement and no deadline.
+
+It cannot see a model that the export leaves out.
+
+It cannot by itself notice that the newest ledger entries were removed, unless the user supplies the expected newest hash.
+
+AVAILABILITY
+
+The source code is at https://github.com/ai-university-aiu/retrain-obligation-attestor under the Apache-2.0 license.
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).

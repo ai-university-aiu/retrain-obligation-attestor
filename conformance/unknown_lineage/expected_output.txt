@@ -1,0 +1,28 @@
+{
+  "affected_models": [
+    "old_model"
+  ],
+  "export_time": "2026-05-01T00:00:00Z",
+  "findings": [
+    {
+      "code": "unknown_lineage",
+      "message": "the model has no snapshot hashes",
+      "subject": "mystery_model"
+    }
+  ],
+  "ledger": {
+    "entry_count": 3,
+    "head_hash": "sha256:958af0e67c0e59be13994b5b6798d1097efe6dd3114c684bded6f134addecc2b",
+    "intact": true
+  },
+  "obligation_date": "2026-03-01",
+  "obligation_identifier": "erasure_one",
+  "replacement_models": [
+    "new_model"
+  ],
+  "schema_version": "1",
+  "statement": "A passing check shows only that the supplied records agree. Retiring a model is not proof of erasure of data, and this tool does not prove that any model forgot anything.",
+  "tool_version": "0.1.0",
+  "verdict": "failed",
+  "warnings": []
+}

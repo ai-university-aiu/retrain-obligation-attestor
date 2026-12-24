@@ -1,0 +1,23 @@
+Repository: retrain-obligation-attestor - Version 2 - 2026-12-24
+
+DEMONSTRATION
+
+The steps below were run with the release build, starting from the files in conformance/forgotten_model.
+
+THE STORY
+
+Customer records are erased in March, a new model is trained in April, and an old model still serves in a forgotten service.
+
+WHAT WAS SEEN
+
+• The first check ended with exit code 1 and named three findings: affected_model_deployed, affected_model_not_retired, and no_clean_replacement.
+
+• Recording the replacement and then the retirement each ended with exit code 0.
+
+• After the registry export was edited to show the old model retired and not deployed, the second check ended with exit code 0, verdict passed, and three ledger entries.
+
+• After a model name was changed inside the ledger, verify_chain ended with exit code 1 and the reason: line 2 does not match its own hash.
+
+THE FIRST COMMAND
+
+retrain_obligation_attestor check --obligation erasure.json --registry registry.json --ledger ledger.jsonl --output_format text

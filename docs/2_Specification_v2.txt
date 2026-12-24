@@ -1,0 +1,135 @@
+Repository: retrain-obligation-attestor - Version 2 - 2026-12-24
+
+SPECIFICATION
+
+This document is the Product Requirements Document of retrain_obligation_attestor.
+
+It uses the terms defined in the Definition document.
+
+JavaScript Object Notation (JSON) is a plain-text format for structured data, and JSON Lines is a file with one JSON value on each line.
+
+A JSON schema is a machine-checkable description of a file.
+
+SHA-256 means Secure Hash Algorithm with a 256-bit result.
+
+THE DATA MODEL
+
+• The obligation file holds schema_version, obligation_identifier, affected_snapshot_hashes, obligation_date, and an optional description.
+
+• The registry export holds schema_version, export_time, an optional registry_name, and a list called models.
+
+• Each model holds model_identifier, snapshot_hashes, status, and deployed.
+
+• The event file holds schema_version, event_type, obligation_identifier, event_date, an optional note, and the fields of its event type.
+
+• The event type obligation_recorded also holds affected_snapshot_hashes.
+
+• The event types replacement_recorded and retirement_recorded also hold model_identifier.
+
+• A ledger entry holds sequence, previous_hash, event, and entry_hash.
+
+• A snapshot hash is written as a short lowercase name, a colon, and 8 to 128 lowercase hexadecimal digits, for example sha256:0123abcd.
+
+A strict hash form is required because a difference in spelling would otherwise hide an affected model.
+
+INPUT RULES ADDED IN VERSION TWO
+
+• Version two records rules that the build fixed, and it changes no gate.
+
+• schema_version is the text 1.
+
+• Identifiers and names hold 1 to 256 bytes with no control characters.
+
+• Dates are real calendar dates written YYYY-MM-DD, and export_time starts with one.
+
+• A registry export that lists one model_identifier twice is a schema error.
+
+• An obligation or obligation_recorded entry lists 1 to 10000 affected snapshot hashes.
+
+• Every ledger line must be in canonical form and end with a line break.
+
+• A record that would grow the ledger past its size limit is refused with exit code 2.
+
+THE COMMANDS
+
+• retrain_obligation_attestor check --obligation FILE --registry FILE --ledger FILE, with the optional settings --expected_head HASH and --output_format json or text.
+
+• retrain_obligation_attestor record --ledger FILE --event FILE.
+
+• retrain_obligation_attestor verify_chain --ledger FILE, with the optional setting --expected_head HASH.
+
+THE GATES OF CHECK
+
+A gate is a condition that must hold for the check to pass.
+
+• requirement_chain_intact (Must) - every ledger line links to the one before and matches its own hash.
+
+• requirement_expected_head (Should) - when a head hash is given, the newest entry hash equals it.
+
+• requirement_obligation_recorded (Must) - the ledger records this obligation with the same set of affected snapshot hashes and the same date.
+
+• requirement_affected_retired (Must) - every model that shares a snapshot hash with the obligation has a retirement entry for this obligation.
+
+• requirement_affected_not_deployed (Must) - every such model has deployed equal to false.
+
+• requirement_lineage_known (Must) - every model in the export has at least one snapshot hash.
+
+• requirement_clean_replacement (Must) - at least one model named by a replacement entry for this obligation is in the export with known lineage and no affected snapshot.
+
+WARNINGS THAT DO NOT FAIL THE CHECK
+
+• warning_affected_snapshot_unseen - an affected hash appears on no model in the export, which may mean a typing mistake.
+
+• warning_no_affected_model - no model in the export is affected.
+
+• warning_export_predates_event - the export time is earlier than the obligation date or than a retirement date.
+
+• warning_replacement_not_clean - a recorded replacement is missing, affected, or of unknown lineage.
+
+THE RULES OF RECORD
+
+• A missing ledger is started as an empty one.
+
+• A broken ledger is never appended to.
+
+• A second obligation_recorded entry with the same identifier is refused, so a change of scope needs a new identifier.
+
+• A replacement or retirement for an unrecorded obligation is refused.
+
+• An entry repeating the same type, obligation, and model is refused.
+
+OTHER REQUIREMENTS
+
+• requirement_strict_json (Must) - repeated keys, unknown fields, and wrong types are refused.
+
+• requirement_size_limits (Must) - obligation and event files are at most 1048576 bytes, and registry and ledger files at most 16777216 bytes.
+
+• requirement_deterministic (Must) - lists in reports are sorted and no clock is read.
+
+• requirement_statement (Must) - every check report carries the sentence that a pass is not proof of erasure.
+
+• requirement_locations (Must) - local paths always, and gs://, s3://, and abfss:// addresses when built with the optional Cargo feature cloud_storage, where Cargo is the Rust build tool.
+
+EXIT CODES
+
+• 0 means success.
+
+• 1 means a finding or failed gate, including a broken chain and a refused record.
+
+• 2 means a configuration or schema error.
+
+• 3 means unreadable input or location.
+
+• 4 means an internal error.
+
+WON'T HAVE THIS TIME
+
+• Exporters that read a particular registry.
+
+• Signatures on ledger entries.
+
+• A web service and client libraries in other languages.
+
+ADMISSION
+
+The Owner admitted this tool to the family on 2026-12-24, as the change log of the constitution records.

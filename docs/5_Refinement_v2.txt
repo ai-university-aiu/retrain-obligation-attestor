@@ -1,0 +1,65 @@
+Repository: retrain-obligation-attestor - Version 2 - 2026-12-24
+
+REFINEMENT
+
+THE TEST PLAN
+
+Test-driven development means writing a failing test first and then the code that makes it pass.
+
+The London School tests one part against stand-ins, and the Chicago School tests real parts working together.
+
+• London School tests use a stand-in storage to prove what is read and written.
+
+• Chicago School tests run the real program on real files.
+
+• Property tests generate many inputs, for example to prove that any changed ledger byte is noticed.
+
+• Conformance cases fix the exact bytes of reports.
+
+• Emulator tests run the cloud adapters against local look-alikes of cloud storage.
+
+THE RISKS
+
+• Registry exports differ widely, so mapping them to this format is work the user must do.
+
+• A model left out of an export is invisible to the check.
+
+• An export may be old, which the report shows by printing its export time.
+
+• A wrong snapshot hash can hide a model, which the strict hash form and the unseen hash warning reduce but cannot remove.
+
+QUESTIONS FOR THE OWNER, WITH THE DEFAULT TAKEN
+
+• Should a model of unknown lineage fail the check even when it is retired and not deployed? The default is yes, as the proposal says.
+
+• Should a check that finds no affected model fail? The default is no, with a warning.
+
+• Should the replacement have to be named in the ledger? The default is yes, because otherwise any unrelated model would satisfy the gate.
+
+• Should the replacement have to be deployed? The default is no.
+
+• Should ledger entries be signed? The default is not in version 0.1.0.
+
+THE GATE CHECKLIST
+
+• All tests pass.
+
+• The linter, a program that looks for likely mistakes, reports no warnings.
+
+• Every code line has its English Readable Code comment.
+
+WHAT THE BUILD TAUGHT
+
+The unit, command, property, conformance, and schema tests were run against empty stubs first, and all 17 failed before the code was written.
+
+The two cloud tests were written after the cloud adapter code, so they were not seen to fail first.
+
+The expected files of the five conformance cases were produced by the program and then reviewed by eye, so they guard against change and are not an independent proof.
+
+The linter found one naming warning, and the comment checker found four missing comments, and all were fixed.
+
+Conditional writes were accepted by the moto and Azurite emulators, and a write with an old version was refused by both.
+
+The fake-gcs-server emulator refuses the upload that the adapter sends, so only reading was tested for Google.
+
+When the ledger chain is broken, the check ignores every entry, so it also reports the obligation as not recorded.

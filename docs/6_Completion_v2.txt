@@ -1,0 +1,51 @@
+Repository: retrain-obligation-attestor - Version 2 - 2026-12-24
+
+COMPLETION
+
+Version 0.1.0 is built.
+
+All figures were measured on one Linux machine (kernel 7.0.0-48-generic) with rustc 1.96.0, the Rust compiler.
+
+TEST RESULTS
+
+• cargo test ran 17 tests, and all 17 passed.
+
+• cargo test --all-features with EMULATOR_TESTS=1 ran 19 tests, and all 19 passed.
+
+• Of the 17 default tests, 9 are Chicago School command tests, 4 are London School boundary tests, 2 are property tests, and 2 cover the conformance cases and the published schemas.
+
+• The conformance suite has 5 cases.
+
+• cargo clippy --all-targets --all-features reported no warnings.
+
+• The comment checker examined 784 code lines and found no line without its comment.
+
+• cargo build --release succeeded with and without all features.
+
+PLATFORM STATUS
+
+• Local files on Linux: tested.
+
+• Amazon S3 form: reading and conditional writing tested against the moto emulator only.
+
+• Azure form: reading and conditional writing tested against the Azurite emulator blob endpoint only.
+
+• Google form: reading tested against the fake-gcs-server emulator only, and writing is UNTESTED.
+
+• No real cloud was contacted.
+
+• macOS and Windows are untested.
+
+NOT BUILT
+
+• Exporters for particular model registries.
+
+• Signatures on ledger entries, a web service, client libraries in other languages, and a software bill of materials.
+
+KNOWN LIMITS
+
+• A model left out of the export is invisible.
+
+• Removal of the newest ledger entries is noticed only when the expected head hash is supplied.
+
+• A lock file left by a stopped program must be removed by hand.

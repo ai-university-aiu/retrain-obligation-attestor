@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Registry export",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "export_time": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "registry_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "model_identifier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "snapshot_hashes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,32}:[0-9a-f]{8,128}$"
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "deployed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "model_identifier",
+          "status",
+          "deployed"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "export_time",
+    "models"
+  ]
+}

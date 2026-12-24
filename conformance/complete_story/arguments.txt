@@ -1,0 +1,7 @@
+check
+--obligation
+erasure.json
+--registry
+registry.json
+--ledger
+ledger.jsonl
