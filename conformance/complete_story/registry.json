@@ -1,0 +1,1 @@
+{"schema_version":"1","export_time":"2026-05-01T00:00:00Z","models":[{"model_identifier":"old_model","snapshot_hashes":["sha256:aaaaaaaa"],"status":"registered","deployed":false},{"model_identifier":"new_model","snapshot_hashes":["sha256:bbbbbbbb"],"status":"registered","deployed":true}]}

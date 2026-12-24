@@ -1,0 +1,1 @@
+{"entry_hash":"sha256:30277802052a2aa2fe34fa96d234c16e2401c84c415c161222cc955f094daea7","event":{"affected_snapshot_hashes":["sha256:aaaaaaaa"],"event_date":"2026-03-01","event_type":"obligation_recorded","obligation_identifier":"erasure_one","schema_version":"1"},"previous_hash":"sha256:0000000000000000000000000000000000000000000000000000000000000000","sequence":1}

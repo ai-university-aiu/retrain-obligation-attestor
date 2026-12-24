@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chain report",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "intact": {
+      "type": "boolean"
+    },
+    "entry_count": {
+      "type": "integer"
+    },
+    "head_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "intact",
+    "entry_count",
+    "head_hash",
+    "reason"
+  ]
+}
